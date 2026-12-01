@@ -9,24 +9,28 @@ import urllib.request
 from collections import Counter
 import numpy as np
 
-# Windows 11 Windows Terminal로 실행된 경우, 커스텀 아이콘 표시를 위해 기본 콘솔(conhost.exe)로 전환
-if (
-    os.name == "nt"
-    and getattr(sys, "frozen", False)
-    and "--conhost-child" not in sys.argv
-    and os.environ.get("WT_SESSION")
-    and not os.environ.get("TERM_PROGRAM")
-):
-    try:
-        import subprocess
+# Windows에서 --noconsole로 빌드된 경우 직접 콘솔 창을 생성해 exe 아이콘을 작업 표시줄에 그대로 유지
+if os.name == "nt" and getattr(sys, "frozen", False):
+    import ctypes
 
-        env = os.environ.copy()
-        env.pop("WT_SESSION", None)
-        env.pop("WT_PROFILE_ID", None)
-        subprocess.Popen(["conhost.exe", sys.executable, "--conhost-child", *sys.argv[1:]], env=env)
-        sys.exit(0)
-    except Exception:
-        pass
+    if ctypes.windll.kernel32.GetConsoleWindow() == 0:
+        ctypes.windll.kernel32.AllocConsole()
+        sys.stdin = open("CONIN$", "r", encoding="utf-8")
+        sys.stdout = open("CONOUT$", "w", encoding="utf-8", buffering=1)
+        sys.stderr = open("CONOUT$", "w", encoding="utf-8", buffering=1)
+
+        try:
+            STD_OUTPUT_HANDLE = -11
+            ENABLE_VIRTUAL_TERMINAL_PROCESSING = 0x0004
+            h_out = ctypes.windll.kernel32.GetStdHandle(STD_OUTPUT_HANDLE)
+            console_mode = ctypes.c_ulong()
+            if ctypes.windll.kernel32.GetConsoleMode(h_out, ctypes.byref(console_mode)):
+                ctypes.windll.kernel32.SetConsoleMode(
+                    h_out, console_mode.value | ENABLE_VIRTUAL_TERMINAL_PROCESSING
+                )
+        except Exception:
+            pass
+        
 print("🚀 볼들(Boldle) 솔버를 시작합니다...", flush=True)
 
 try:
