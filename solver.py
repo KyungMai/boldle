@@ -1,3 +1,21 @@
+# Windows 11 Windows Terminal로 실행된 경우, 커스텀 아이콘 표시를 위해 기본 콘솔(conhost.exe)로 전환
+if (
+    os.name == "nt"
+    and getattr(sys, "frozen", False)
+    and "--conhost-child" not in sys.argv
+    and os.environ.get("WT_SESSION")
+    and not os.environ.get("TERM_PROGRAM")
+):
+    try:
+        import subprocess
+
+        env = os.environ.copy()
+        env.pop("WT_SESSION", None)
+        env.pop("WT_PROFILE_ID", None)
+        subprocess.Popen(["conhost.exe", sys.executable, "--conhost-child", *sys.argv[1:]], env=env)
+        sys.exit(0)
+    except Exception:
+        pass
 print("🚀 볼들(Boldle) 솔버를 시작합니다...", flush=True)
 
 import csv
@@ -31,7 +49,6 @@ def get_app_dir() -> str:
     return os.path.dirname(os.path.abspath(__file__))
 
 def set_console_icon():
-    "1"
     """Windows 실행 시 콘솔 창 및 작업 표시줄 아이콘을 변경합니다."""
     if os.name != "nt":
         return
@@ -44,8 +61,6 @@ def set_console_icon():
     try:
         import ctypes
         from ctypes import wintypes
-
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("trickal.boldle.solver")
 
         kernel32 = ctypes.windll.kernel32
         user32 = ctypes.windll.user32
@@ -70,12 +85,13 @@ def set_console_icon():
 
         hwnd = kernel32.GetConsoleWindow()
         if hwnd:
-            # IMAGE_ICON = 1, LR_LOADFROMFILE = 0x0010, LR_DEFAULTSIZE = 0x0040
-            hicon = user32.LoadImageW(None, ico_path, 1, 0, 0, 0x0010 | 0x0040)
-            if hicon:
-                # WM_SETICON = 0x0080, ICON_SMALL = 0, ICON_BIG = 1
-                user32.SendMessageW(hwnd, 0x0080, 0, hicon)
-                user32.SendMessageW(hwnd, 0x0080, 1, hicon)
+            # IMAGE_ICON = 1, LR_LOADFROMFILE = 0x0010
+            hicon_small = user32.LoadImageW(None, ico_path, 1, 16, 16, 0x0010)
+            hicon_big = user32.LoadImageW(None, ico_path, 1, 48, 48, 0x0010)
+            if hicon_small:
+                user32.SendMessageW(hwnd, 0x0080, 0, hicon_small)  # WM_SETICON, ICON_SMALL
+            if hicon_big:
+                user32.SendMessageW(hwnd, 0x0080, 1, hicon_big)    # WM_SETICON, ICON_BIG
     except Exception:
         pass
                        
