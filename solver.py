@@ -30,6 +30,56 @@ def get_app_dir() -> str:
         return os.path.dirname(sys.executable)
     return os.path.dirname(os.path.abspath(__file__))
 
+def set_console_icon():
+    "1"
+    """Windows 실행 시 콘솔 창 및 작업 표시줄 아이콘을 변경합니다."""
+    if os.name != "nt":
+        return
+
+    base_dir = getattr(sys, "_MEIPASS", get_app_dir()) if getattr(sys, "frozen", False) else get_app_dir()
+    ico_path = os.path.join(base_dir, "icon.ico")
+    if not os.path.exists(ico_path):
+        return
+
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("trickal.boldle.solver")
+
+        kernel32 = ctypes.windll.kernel32
+        user32 = ctypes.windll.user32
+
+        kernel32.GetConsoleWindow.restype = wintypes.HWND
+        user32.LoadImageW.argtypes = [
+            wintypes.HINSTANCE,
+            wintypes.LPCWSTR,
+            wintypes.UINT,
+            ctypes.c_int,
+            ctypes.c_int,
+            wintypes.UINT,
+        ]
+        user32.LoadImageW.restype = wintypes.HANDLE
+        user32.SendMessageW.argtypes = [
+            wintypes.HWND,
+            wintypes.UINT,
+            wintypes.WPARAM,
+            wintypes.LPARAM,
+        ]
+        user32.SendMessageW.restype = wintypes.LPARAM
+
+        hwnd = kernel32.GetConsoleWindow()
+        if hwnd:
+            # IMAGE_ICON = 1, LR_LOADFROMFILE = 0x0010, LR_DEFAULTSIZE = 0x0040
+            hicon = user32.LoadImageW(None, ico_path, 1, 0, 0, 0x0010 | 0x0040)
+            if hicon:
+                # WM_SETICON = 0x0080, ICON_SMALL = 0, ICON_BIG = 1
+                user32.SendMessageW(hwnd, 0x0080, 0, hicon)
+                user32.SendMessageW(hwnd, 0x0080, 1, hicon)
+    except Exception:
+        pass
+                       
+
 
 LOCAL_DB_PATH = os.path.join(get_app_dir(), "boldle_db.csv")
 
@@ -578,6 +628,7 @@ def run_game():
 
 
 if __name__ == "__main__":
+    set_console_icon()
     try:
         run_game()
     except Exception:
