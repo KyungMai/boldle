@@ -1,3 +1,14 @@
+import csv
+import io
+import math
+import os
+import shutil
+import sys
+import traceback
+import urllib.request
+from collections import Counter
+import numpy as np
+
 # Windows 11 Windows Terminal로 실행된 경우, 커스텀 아이콘 표시를 위해 기본 콘솔(conhost.exe)로 전환
 if (
     os.name == "nt"
@@ -17,17 +28,6 @@ if (
     except Exception:
         pass
 print("🚀 볼들(Boldle) 솔버를 시작합니다...", flush=True)
-
-import csv
-import io
-import math
-import os
-import shutil
-import sys
-import traceback
-import urllib.request
-from collections import Counter
-import numpy as np
 
 try:
     from prompt_toolkit import PromptSession
