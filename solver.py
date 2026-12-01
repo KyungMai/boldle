@@ -441,7 +441,7 @@ def run_game():
 
     print(f"=== 트릭컬 볼들(Boldle) 도우미 (총 {total_n}명) ===")
     print("• 사도 이름 일부 입력 → Enter 1회: 자동완성 확정 / Enter 2회: 제출 (↑↓ 방향키 이동 가능)")
-    print("• 결과 입력: [종족 성격 역할 공격방식 배치열] 일치=1, 불일치=0 (정답은 11111)")
+    print("• 결과 입력: [종족 성격 역할 공격방식 배치열] 일치=1, 불일치=0 (정답 적중 시 win 입력)")
     print("• 명령어: mode(모드 전환) / reset(초기화) / exit(종료)\n")
 
     while True:
@@ -535,29 +535,28 @@ def run_game():
 
         while True:
             try:
-                fb_input = input("▶ 게임 결과 입력 (5자리 0/1, 정답은 11111): ").strip()
+                fb_input = input("▶ 게임 결과 입력 (5자리 0/1, 정답 적중 시 win): ").strip()
             except KeyboardInterrupt:
                 print("\n프로그램을 종료합니다.")
                 return
 
-            fb_mask, cleaned_fb = parse_feedback(fb_input)
-
-            if fb_mask == 31 or fb_input.lower() in ("win", "정답"):
+            if fb_input.lower() in ("win", "정답"):
                 turn_history.append({
                     "turn": turn,
                     "user_idx": g_idx,
                     "ranked": ranked,
                     "cand_count": len(candidates),
-                    "fb_str": "11111 (정답)",
+                    "fb_str": "WIN (정답)",
                 })
                 print(f"\n🎉 축하합니다! {turn}턴 만에 정답 '{names[g_idx]}'을(를) 맞혔습니다!")
                 if mode == "practice":
                     print_practice_summary(turn_history, rows, names)
                 return
 
+            fb_mask, cleaned_fb = parse_feedback(fb_input)
             if fb_mask is not None:
                 break
-            print("   ⚠️ 0과 1로 이루어진 5자리 숫자를 입력해 주세요. (예: 10010)")
+            print("   ⚠️ 0과 1로 이루어진 5자리 숫자(예: 10010) 또는 정답 시 'win'을 입력해 주세요.")
 
         turn_history.append({
             "turn": turn,
