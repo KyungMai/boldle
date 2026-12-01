@@ -1,5 +1,7 @@
 import math
 import os
+import shutil
+import sys
 import urllib.request
 from collections import Counter
 import numpy as np
@@ -16,7 +18,21 @@ except ImportError:
     HAS_PROMPT_TOOLKIT = False
 
 GITHUB_RAW_URL = "https://raw.githubusercontent.com/mediate1082/Trickal-Revive-Skill-Guide-Beta-0.8/main/data/DB.csv"
-LOCAL_DB_PATH = "boldle_db.csv"
+
+def get_app_dir() -> str:
+    """실행 파일(.exe 또는 .py)이 있는 실제 폴더 경로를 반환합니다."""
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+LOCAL_DB_PATH = os.path.join(get_app_dir(), "boldle_db.csv")
+
+def ensure_initial_db():
+    """exe 첫 실행 시 내부에 동봉된 초기 DB를 실행 폴더로 복사합니다."""
+    if not os.path.exists(LOCAL_DB_PATH) and getattr(sys, "frozen", False):
+        bundled_db = os.path.join(sys._MEIPASS, "boldle_db.csv")
+        if os.path.exists(bundled_db):
+            shutil.copy2(bundled_db, LOCAL_DB_PATH)
 
 COLUMN_MAP = {
     "name": "이름",
@@ -122,6 +138,7 @@ def create_prompt_session(names: list[str]):
 
 def sync_db_on_startup() -> bool:
     """실행 시 깃허브에서 최신 DB를 확인합니다. 오프라인/실패 시 로컬 DB로 폴백합니다."""
+    ensure_initial_db()
     print("🔄 깃허브에서 최신 사도 DB 확인 중...")
     has_local = os.path.exists(LOCAL_DB_PATH)
 
