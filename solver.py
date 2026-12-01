@@ -285,8 +285,13 @@ class BoldleApp:
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("트릭컬 볼들(Boldle) 솔버 & 연습 코치")
-        self.root.geometry("820x660")
-        self.root.minsize(680, 520)
+        win_w, win_h = 820, 600
+        screen_w = self.root.winfo_screenwidth()
+        screen_h = self.root.winfo_screenheight()
+        pos_x = max(0, (screen_w - win_w) // 2)
+        pos_y = max(20, (screen_h - win_h) // 2 - 25)
+        self.root.geometry(f"{win_w}x{win_h}+{pos_x}+{pos_y}")
+        self.root.minsize(640, 440)
         self.root.configure(bg=BG_MAIN)
 
         # 작업 표시줄 및 제목 표시줄 아이콘 적용
@@ -326,7 +331,7 @@ class BoldleApp:
     def _build_ui(self):
         # 1. 상단 헤더 바
         header = tk.Frame(self.root, bg=BG_PANEL, padx=16, pady=10, highlightthickness=1, highlightbackground=BORDER_COLOR)
-        header.pack(fill="x")
+        header.pack(side="top", fill="x")
 
         title_box = tk.Frame(header, bg=BG_PANEL)
         title_box.pack(side="left")
@@ -379,46 +384,9 @@ class BoldleApp:
         self.btn_mode_solver.pack(side="left", padx=2)
         self._update_mode_buttons()
 
-        # 2. 메인 로그 출력 영역
-        log_container = tk.Frame(self.root, bg=BG_MAIN, padx=14, pady=(12, 6))
-        log_container.pack(fill="both", expand=True)
-
-        self.text_area = tk.Text(
-            log_container,
-            wrap="word",
-            font=("Malgun Gothic", 10),
-            bg=BG_PANEL,
-            fg=FG_TEXT,
-            insertbackground=FG_TEXT,
-            selectbackground=ACCENT_BLUE,
-            selectforeground=BG_PANEL,
-            relief="flat",
-            padx=14,
-            pady=12,
-            spacing1=2,
-            spacing3=3,
-            state="disabled",
-            highlightthickness=1,
-            highlightbackground=BORDER_COLOR,
-        )
-        scrollbar = ttk.Scrollbar(log_container, orient="vertical", command=self.text_area.yview)
-        self.text_area.configure(yscrollcommand=scrollbar.set)
-
-        scrollbar.pack(side="right", fill="y")
-        self.text_area.pack(side="left", fill="both", expand=True)
-
-        # 텍스트 컬러 태그 정의
-        self.text_area.tag_configure("header", foreground=ACCENT_BLUE, font=("Malgun Gothic", 10, "bold"))
-        self.text_area.tag_configure("success", foreground=ACCENT_GREEN, font=("Malgun Gothic", 10, "bold"))
-        self.text_area.tag_configure("warn", foreground=ACCENT_WARN, font=("Malgun Gothic", 10, "bold"))
-        self.text_area.tag_configure("error", foreground=ACCENT_ERROR, font=("Malgun Gothic", 10, "bold"))
-        self.text_area.tag_configure("muted", foreground=FG_MUTED, font=("Malgun Gothic", 9))
-        self.text_area.tag_configure("bold", foreground="#ffffff", font=("Malgun Gothic", 10, "bold"))
-        self.text_area.tag_configure("teal", foreground=ACCENT_TEAL, font=("Malgun Gothic", 10))
-
-        # 3. 하단 빠른 액션 버튼 바
-        action_bar = tk.Frame(self.root, bg=BG_MAIN, padx=14, pady=4)
-        action_bar.pack(fill="x")
+# 2. 최하단 빠른 액션 버튼 바 (맨 아래 고정)
+        action_bar = tk.Frame(self.root, bg=BG_MAIN)
+        action_bar.pack(side="bottom", fill="x", padx=14, pady=(2, 12))
 
         self.btn_win = tk.Button(
             action_bar,
@@ -499,9 +467,9 @@ class BoldleApp:
         )
         self.btn_reset.pack(side="right")
 
-        # 4. 최하단 입력 바
+        # 3. 입력 바 (로그창 바로 아래 위치하도록 버튼 바 위에 배치)
         input_bar = tk.Frame(self.root, bg=BG_PANEL, padx=14, pady=10, highlightthickness=1, highlightbackground=BORDER_COLOR)
-        input_bar.pack(fill="x", padx=14, pady=(4, 14))
+        input_bar.pack(side="bottom", fill="x", padx=14, pady=(6, 4))
 
         self.prompt_label = tk.Label(
             input_bar,
@@ -543,8 +511,45 @@ class BoldleApp:
         )
         self.btn_submit.pack(side="right")
 
-        self._update_action_buttons()
+        # 4. 중앙 메인 로그 출력 영역 (남은 공간만 유동적으로 채움)
+        log_container = tk.Frame(self.root, bg=BG_MAIN)
+        log_container.pack(side="top", fill="both", expand=True, padx=14, pady=(12, 6))
 
+        self.text_area = tk.Text(
+            log_container,
+            height=14,
+            wrap="word",
+            font=("Malgun Gothic", 10),
+            bg=BG_PANEL,
+            fg=FG_TEXT,
+            insertbackground=FG_TEXT,
+            selectbackground=ACCENT_BLUE,
+            selectforeground=BG_PANEL,
+            relief="flat",
+            padx=14,
+            pady=12,
+            spacing1=2,
+            spacing3=3,
+            state="disabled",
+            highlightthickness=1,
+            highlightbackground=BORDER_COLOR,
+        )
+        scrollbar = ttk.Scrollbar(log_container, orient="vertical", command=self.text_area.yview)
+        self.text_area.configure(yscrollcommand=scrollbar.set)
+
+        scrollbar.pack(side="right", fill="y")
+        self.text_area.pack(side="left", fill="both", expand=True)
+
+        # 텍스트 컬러 태그 정의
+        self.text_area.tag_configure("header", foreground=ACCENT_BLUE, font=("Malgun Gothic", 10, "bold"))
+        self.text_area.tag_configure("success", foreground=ACCENT_GREEN, font=("Malgun Gothic", 10, "bold"))
+        self.text_area.tag_configure("warn", foreground=ACCENT_WARN, font=("Malgun Gothic", 10, "bold"))
+        self.text_area.tag_configure("error", foreground=ACCENT_ERROR, font=("Malgun Gothic", 10, "bold"))
+        self.text_area.tag_configure("muted", foreground=FG_MUTED, font=("Malgun Gothic", 9))
+        self.text_area.tag_configure("bold", foreground="#ffffff", font=("Malgun Gothic", 10, "bold"))
+        self.text_area.tag_configure("teal", foreground=ACCENT_TEAL, font=("Malgun Gothic", 10))
+
+        self._update_action_buttons()
     def _bind_events(self):
         self.entry.bind("<Return>", self._on_return_key)
         self.entry.bind("<Tab>", self._on_tab_key)
