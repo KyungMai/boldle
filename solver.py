@@ -32,7 +32,6 @@ def get_resource_path(filename: str) -> str:
 
 
 LOCAL_DB_PATH = os.path.join(get_app_dir(), "characters.json")
-
 ATTR_COLS = ["종족", "성격", "역할", "공격 방식", "배치열"]
 
 # characters.json 의 attributes 키 -> 내부 컬럼명, 값 -> 한글 표기
@@ -557,7 +556,7 @@ class BoldleApp:
         self.status_badge.configure(text=f"사도 DB: {self.total_n}명", fg=ACCENT_GREEN)
         self.log(status_msg, "success" if status_msg.startswith("✅") else "warn")
         self.log("• 사도 이름 일부 입력 -> Enter 1회: 자동완성 확정 / Enter 2회: 제출 (↑↓ 방향키 이동 가능)", "muted")
-        self.log("• 결과 입력: [종족 성격 역할 공격방식 배치열] 일치=1, 불일치=0 (정답 적중 시 win 입력 또는 상단 버튼 클릭)\n", "muted")
+        self.log("• 결과 입력: [종족 성격 역할 공격방식 배치열] 일치=1, 불일치=0 (정답 적중 시 '정답' 입력 또는 상단 버튼 클릭)\n", "muted")
 
         self.start_new_game()
 
@@ -797,7 +796,7 @@ class BoldleApp:
 
     def _on_click_win(self):
         if self.state == "INPUT_FEEDBACK":
-            self.entry_var.set("win")
+            self.entry_var.set("정답")
             self._on_submit()
 
     def _on_click_back(self):
@@ -858,7 +857,7 @@ class BoldleApp:
 
             self.state = "INPUT_FEEDBACK"
             self._update_action_buttons()
-            self.prompt_label.configure(text="▶ 결과 (0/1 5자리 또는 win):", fg=ACCENT_GREEN)
+            self.prompt_label.configure(text="▶ 결과 (0/1 5자리 또는 정답):", fg=ACCENT_GREEN)
             self.entry.focus_set()
             return
 
@@ -888,7 +887,7 @@ class BoldleApp:
 
             fb_mask, cleaned_fb = parse_feedback(raw)
             if fb_mask is None:
-                self.log("   ⚠️ 0과 1로 이루어진 5자리 숫자(예: 10010) 또는 정답 적중 시 'win'을 입력해 주세요.", "error")
+                self.log("   ⚠️ 0과 1로 이루어진 5자리 숫자(예: 10010) 또는 정답 적중 시 '정답'을 입력해 주세요.", "error")
                 return
 
             self.turn_history.append({
