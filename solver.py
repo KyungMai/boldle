@@ -970,6 +970,8 @@ class BoldleApp:
                     self.log("  • 코멘트       : ⚠️ 이미 조건을 만족하는 정답 후보가 1명으로 확정된 상태였습니다.", "warn")
             elif user_key == best_key:
                 self.log("  • 코멘트       : 🌟 완벽한 선택! 수학적으로 가장 이상적인 최적의 수였습니다.", "success")
+            elif ent_diff < 1e-9 and not user_is_cand and best_is_cand:
+                self.log(f"  • 코멘트       : 💡 정보량이 같다면 후보가 최적입니다 (최적: {self.names[best_idx]}).", "warn")
             elif ent_diff <= 0.10:
                 self.log(f"  • 코멘트       : 👍 훌륭한 선택! 최적의 수와 정보량 차이가 거의 없습니다 (-{ent_diff:.3f} bit).", "teal")
             elif not user_is_cand and best_is_cand:
