@@ -1,0 +1,1810 @@
+[
+  {
+    "id": "apostle_001",
+    "name": "가비아",
+    "aliases": [],
+    "image": "/assets/characters/001.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elemental",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_002",
+    "name": "그윈",
+    "aliases": [],
+    "image": "/assets/characters/002.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "werebeast",
+      "role": "supporter",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_003",
+    "name": "나이아",
+    "aliases": [],
+    "image": "/assets/characters/003.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elemental",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_004",
+    "name": "네르",
+    "aliases": [],
+    "image": "/assets/characters/004.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "sprite",
+      "role": "supporter",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_005",
+    "name": "네르(빡침)",
+    "aliases": [],
+    "image": "/assets/characters/005.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_006",
+    "name": "네티",
+    "aliases": [],
+    "image": "/assets/characters/006.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "dragon",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_007",
+    "name": "니콜",
+    "aliases": [],
+    "image": "/assets/characters/007.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elemental",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_008",
+    "name": "다야",
+    "aliases": [],
+    "image": "/assets/characters/008.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "dragon",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_009",
+    "name": "다야(퓨어샤인)",
+    "aliases": [],
+    "image": "/assets/characters/009.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "dragon",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_010",
+    "name": "델리아",
+    "aliases": [],
+    "image": "/assets/characters/010.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  
+  {
+    "id": "apostle_011",
+    "name": "디아나",
+    "aliases": [],
+    "image": "/assets/characters/011.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "werebeast",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_012",
+    "name": "디아나(왕년)",
+    "aliases": [],
+    "image": "/assets/characters/012.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_013",
+    "name": "라이카",
+    "aliases": [],
+    "image": "/assets/characters/013.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elemental",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_014",
+    "name": "란",
+    "aliases": [],
+    "image": "/assets/characters/014.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_015",
+    "name": "레비",
+    "aliases": [],
+    "image": "/assets/characters/015.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "witch",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_016",
+    "name": "레비(졸업)",
+    "aliases": [],
+    "image": "/assets/characters/016.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "witch",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_017",
+    "name": "로네",
+    "aliases": [],
+    "image": "/assets/characters/017.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elf",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_018",
+    "name": "로네(시장)",
+    "aliases": [],
+    "image": "/assets/characters/018.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "elf",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_019",
+    "name": "로니",
+    "aliases": [],
+    "image": "/assets/characters/019.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_020",
+    "name": "롤렛",
+    "aliases": [],
+    "image": "/assets/characters/020.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "witch",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_021",
+    "name": "루드",
+    "aliases": [],
+    "image": "/assets/characters/021.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "dragon",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_022",
+    "name": "루포",
+    "aliases": [],
+    "image": "/assets/characters/022.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_023",
+    "name": "리뉴아",
+    "aliases": [],
+    "image": "/assets/characters/023.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "elf",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_024",
+    "name": "리스티",
+    "aliases": [],
+    "image": "/assets/characters/024.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "elf",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_025",
+    "name": "리온",
+    "aliases": [],
+    "image": "/assets/characters/025.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "werebeast",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_026",
+    "name": "리츠",
+    "aliases": [],
+    "image": "/assets/characters/026.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "dragon",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_027",
+    "name": "리코타",
+    "aliases": [],
+    "image": "/assets/characters/027.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "sprite",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_028",
+    "name": "림",
+    "aliases": [],
+    "image": "/assets/characters/028.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_029",
+    "name": "림(혼돈)",
+    "aliases": [],
+    "image": "/assets/characters/029.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_030",
+    "name": "마고",
+    "aliases": [],
+    "image": "/assets/characters/030.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "werebeast",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_031",
+    "name": "마요",
+    "aliases": [],
+    "image": "/assets/characters/031.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_032",
+    "name": "마요(멋짐)",
+    "aliases": [],
+    "image": "/assets/characters/032.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_033",
+    "name": "마카샤",
+    "aliases": [],
+    "image": "/assets/characters/033.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "witch",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_034",
+    "name": "멜루나",
+    "aliases": [],
+    "image": "/assets/characters/034.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elemental",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_035",
+    "name": "모모",
+    "aliases": [],
+    "image": "/assets/characters/035.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_036",
+    "name": "뮤트",
+    "aliases": [],
+    "image": "/assets/characters/036.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elemental",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_037",
+    "name": "미로",
+    "aliases": [],
+    "image": "/assets/characters/037.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "elemental",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_038",
+    "name": "바롱",
+    "aliases": [],
+    "image": "/assets/characters/038.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_039",
+    "name": "버터",
+    "aliases": [],
+    "image": "/assets/characters/039.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_040",
+    "name": "베니",
+    "aliases": [],
+    "image": "/assets/characters/040.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_041",
+    "name": "베니(베니)",
+    "aliases": [],
+    "image": "/assets/characters/041.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_042",
+    "name": "벨라",
+    "aliases": [],
+    "image": "/assets/characters/042.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "phantom",
+      "role": "tank",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_043",
+    "name": "벨리타",
+    "aliases": [],
+    "image": "/assets/characters/043.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "witch",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_044",
+    "name": "벨벳",
+    "aliases": [],
+    "image": "/assets/characters/044.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "witch",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_045",
+    "name": "블랑셰",
+    "aliases": [],
+    "image": "/assets/characters/045.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "elemental",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_046",
+    "name": "비비",
+    "aliases": [],
+    "image": "/assets/characters/046.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "dragon",
+      "role": "tank",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_047",
+    "name": "비비(신성)",
+    "aliases": [],
+    "image": "/assets/characters/047.webp",
+    "attributes": {
+      "personality": "resonance",
+      "race": "mystic",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_048",
+    "name": "샤샤",
+    "aliases": [],
+    "image": "/assets/characters/048.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_049",
+    "name": "셀리네",
+    "aliases": [],
+    "image": "/assets/characters/049.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "phantom",
+      "role": "tank",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_050",
+    "name": "셰럼",
+    "aliases": [],
+    "image": "/assets/characters/050.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "witch",
+      "role": "tank",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_051",
+    "name": "셰이디",
+    "aliases": [],
+    "image": "/assets/characters/051.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_052",
+    "name": "셰이디(역전)",
+    "aliases": [],
+    "image": "/assets/characters/052.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "phantom",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_053",
+    "name": "슈로",
+    "aliases": [],
+    "image": "/assets/characters/053.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "werebeast",
+      "role": "supporter",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_054",
+    "name": "슈팡",
+    "aliases": [],
+    "image": "/assets/characters/054.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "sprite",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_055",
+    "name": "스노키",
+    "aliases": [],
+    "image": "/assets/characters/055.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "witch",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_056",
+    "name": "스키아",
+    "aliases": [],
+    "image": "/assets/characters/056.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_057",
+    "name": "스패럿",
+    "aliases": [],
+    "image": "/assets/characters/057.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "werebeast",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_058",
+    "name": "스피키",
+    "aliases": [],
+    "image": "/assets/characters/058.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "phantom",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_059",
+    "name": "스피키(메이드)",
+    "aliases": [],
+    "image": "/assets/characters/059.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_060",
+    "name": "시스트",
+    "aliases": [],
+    "image": "/assets/characters/060.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "dragon",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_061",
+    "name": "시온 더 다크불릿",
+    "aliases": [],
+    "image": "/assets/characters/061.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_062",
+    "name": "시저",
+    "aliases": [],
+    "image": "/assets/characters/062.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elemental",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_063",
+    "name": "실라",
+    "aliases": [],
+    "image": "/assets/characters/063.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elemental",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_064",
+    "name": "실비아",
+    "aliases": [],
+    "image": "/assets/characters/064.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "dragon",
+      "role": "tank",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_065",
+    "name": "실피르",
+    "aliases": [],
+    "image": "/assets/characters/065.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "dragon",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_066",
+    "name": "아네트",
+    "aliases": [],
+    "image": "/assets/characters/066.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "dragon",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_067",
+    "name": "아라그니아",
+    "aliases": [],
+    "image": "/assets/characters/067.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "dragon",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_068",
+    "name": "아르코",
+    "aliases": [],
+    "image": "/assets/characters/068.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "elemental",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_069",
+    "name": "아멜리아",
+    "aliases": [],
+    "image": "/assets/characters/069.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elf",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_070",
+    "name": "아멜리아(R41)",
+    "aliases": [],
+    "image": "/assets/characters/070.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "elf",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_071",
+    "name": "아사나",
+    "aliases": [],
+    "image": "/assets/characters/071.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "witch",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_072",
+    "name": "아야",
+    "aliases": [],
+    "image": "/assets/characters/072.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "witch",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_073",
+    "name": "아이시아",
+    "aliases": [],
+    "image": "/assets/characters/073.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elf",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_074",
+    "name": "아일라",
+    "aliases": [],
+    "image": "/assets/characters/074.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elemental",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_075",
+    "name": "앨리스",
+    "aliases": [],
+    "image": "/assets/characters/075.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_076",
+    "name": "에르핀",
+    "aliases": [],
+    "image": "/assets/characters/076.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_077",
+    "name": "에르핀(왕도)",
+    "aliases": [],
+    "image": "/assets/characters/077.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_078",
+    "name": "에슈르",
+    "aliases": [],
+    "image": "/assets/characters/078.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_079",
+    "name": "에슈르(마도)",
+    "aliases": [],
+    "image": "/assets/characters/079.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_080",
+    "name": "에피카",
+    "aliases": [],
+    "image": "/assets/characters/080.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_081",
+    "name": "엘레나",
+    "aliases": [],
+    "image": "/assets/characters/081.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elf",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_082",
+    "name": "오로라",
+    "aliases": [],
+    "image": "/assets/characters/082.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "elemental",
+      "role": "tank",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_083",
+    "name": "오르",
+    "aliases": [],
+    "image": "/assets/characters/083.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "elf",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_084",
+    "name": "오팔",
+    "aliases": [],
+    "image": "/assets/characters/084.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "dragon",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_085",
+    "name": "요미",
+    "aliases": [],
+    "image": "/assets/characters/085.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "mystic",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_086",
+    "name": "우로스",
+    "aliases": [],
+    "image": "/assets/characters/086.webp",
+    "attributes": {
+      "personality": "resonance",
+      "race": "werebeast",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_087",
+    "name": "우이",
+    "aliases": [],
+    "image": "/assets/characters/087.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "elemental",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_088",
+    "name": "우이(기억)",
+    "aliases": [],
+    "image": "/assets/characters/088.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elemental",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_089",
+    "name": "이드",
+    "aliases": [],
+    "image": "/assets/characters/089.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elf",
+      "role": "tank",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_090",
+    "name": "이드(재활)",
+    "aliases": [],
+    "image": "/assets/characters/090.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elf",
+      "role": "tank",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_091",
+    "name": "이프리트",
+    "aliases": [],
+    "image": "/assets/characters/091.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "elemental",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_092",
+    "name": "잉클",
+    "aliases": [],
+    "image": "/assets/characters/092.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elemental",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_093",
+    "name": "제이드",
+    "aliases": [],
+    "image": "/assets/characters/093.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "dragon",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_094",
+    "name": "죠안",
+    "aliases": [],
+    "image": "/assets/characters/094.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "sprite",
+      "role": "supporter",
+      "position": "all",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_095",
+    "name": "칸나",
+    "aliases": [],
+    "image": "/assets/characters/095.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "elf",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_096",
+    "name": "캐시",
+    "aliases": [],
+    "image": "/assets/characters/096.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elf",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_097",
+    "name": "캬롯",
+    "aliases": [],
+    "image": "/assets/characters/097.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "sprite",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_098",
+    "name": "코미",
+    "aliases": [],
+    "image": "/assets/characters/098.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "werebeast",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_099",
+    "name": "코미(수영복)",
+    "aliases": [],
+    "image": "/assets/characters/099.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "werebeast",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_100",
+    "name": "코페",
+    "aliases": [],
+    "image": "/assets/characters/100.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elemental",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_101",
+    "name": "클로에",
+    "aliases": [],
+    "image": "/assets/characters/101.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "sprite",
+      "role": "tank",
+      "position": "front",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_102",
+    "name": "키디언",
+    "aliases": [],
+    "image": "/assets/characters/102.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "dragon",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_103",
+    "name": "키샤",
+    "aliases": [],
+    "image": "/assets/characters/103.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "phantom",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_104",
+    "name": "티그",
+    "aliases": [],
+    "image": "/assets/characters/104.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_105",
+    "name": "티그(영웅)",
+    "aliases": [],
+    "image": "/assets/characters/105.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "all",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_106",
+    "name": "포셔",
+    "aliases": [],
+    "image": "/assets/characters/106.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "witch",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_107",
+    "name": "폴랑",
+    "aliases": [],
+    "image": "/assets/characters/107.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "sprite",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_108",
+    "name": "프리클",
+    "aliases": [],
+    "image": "/assets/characters/108.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "witch",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_109",
+    "name": "피라",
+    "aliases": [],
+    "image": "/assets/characters/109.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "dragon",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_110",
+    "name": "피코라",
+    "aliases": [],
+    "image": "/assets/characters/110.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "witch",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_111",
+    "name": "하이디",
+    "aliases": [],
+    "image": "/assets/characters/111.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "elf",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_112",
+    "name": "헤일리",
+    "aliases": [],
+    "image": "/assets/characters/112.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elf",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_113",
+    "name": "헤일리(멀쩡)",
+    "aliases": [],
+    "image": "/assets/characters/113.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "elf",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_114",
+    "name": "힐데",
+    "aliases": [],
+    "image": "/assets/characters/114.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "elf",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_115",
+    "name": "레이지",
+    "aliases": [],
+    "image": "/assets/characters/115.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "elf",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_116",
+    "name": "레테",
+    "aliases": [],
+    "image": "/assets/characters/116.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "phantom",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_117",
+    "name": "마리",
+    "aliases": [],
+    "image": "/assets/characters/117.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_118",
+    "name": "마에스트로 2호",
+    "aliases": [],
+    "image": "/assets/characters/118.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "elf",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_119",
+    "name": "바나",
+    "aliases": [],
+    "image": "/assets/characters/119.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "werebeast",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_120",
+    "name": "바리에",
+    "aliases": [],
+    "image": "/assets/characters/120.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "witch",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_121",
+    "name": "빅우드",
+    "aliases": [],
+    "image": "/assets/characters/121.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elemental",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_122",
+    "name": "사리",
+    "aliases": [],
+    "image": "/assets/characters/122.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_123",
+    "name": "알레트",
+    "aliases": [],
+    "image": "/assets/characters/123.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elf",
+      "role": "tank",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_124",
+    "name": "에스피",
+    "aliases": [],
+    "image": "/assets/characters/124.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "phantom",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_125",
+    "name": "유미미",
+    "aliases": [],
+    "image": "/assets/characters/125.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_126",
+    "name": "쥬비",
+    "aliases": [],
+    "image": "/assets/characters/126.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "elemental",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_127",
+    "name": "쵸피",
+    "aliases": [],
+    "image": "/assets/characters/127.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_128",
+    "name": "카렌",
+    "aliases": [],
+    "image": "/assets/characters/128.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "sprite",
+      "role": "supporter",
+      "position": "back",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_129",
+    "name": "칸타",
+    "aliases": [],
+    "image": "/assets/characters/129.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_130",
+    "name": "타이다",
+    "aliases": [],
+    "image": "/assets/characters/130.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "elf",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_131",
+    "name": "페스타",
+    "aliases": [],
+    "image": "/assets/characters/131.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "elf",
+      "role": "supporter",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_132",
+    "name": "메죵",
+    "aliases": [],
+    "image": "/assets/characters/132.webp",
+    "attributes": {
+      "personality": "mad",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_133",
+    "name": "밍스",
+    "aliases": [],
+    "image": "/assets/characters/133.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "werebeast",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_134",
+    "name": "베루",
+    "aliases": [],
+    "image": "/assets/characters/134.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "phantom",
+      "role": "dealer",
+      "position": "middle",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_135",
+    "name": "큐이",
+    "aliases": [],
+    "image": "/assets/characters/135.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "sprite",
+      "role": "supporter",
+      "position": "middle",
+      "attackType": "magic"
+    }
+  },
+  {
+    "id": "apostle_136",
+    "name": "파트라",
+    "aliases": [],
+    "image": "/assets/characters/136.webp",
+    "attributes": {
+      "personality": "composed",
+      "race": "sprite",
+      "role": "dealer",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_137",
+    "name": "두두",
+    "aliases": [],
+    "image": "/assets/characters/137.webp",
+    "attributes": {
+      "personality": "vivacious",
+      "race": "dragon",
+      "role": "supporter",
+      "position": "front",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_138",
+    "name": "아이리스",
+    "aliases": [],
+    "image": "/assets/characters/138.webp",
+    "attributes": {
+      "personality": "innocent",
+      "race": "elf",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  },
+  {
+    "id": "apostle_139",
+    "name": "머피",
+    "aliases": [],
+    "image": "/assets/characters/139.webp",
+    "attributes": {
+      "personality": "depressed",
+      "race": "witch",
+      "role": "dealer",
+      "position": "back",
+      "attackType": "physical"
+    }
+  }
+]

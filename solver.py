@@ -1,6 +1,5 @@
-import csv
 import ctypes
-import io
+import json
 import math
 import os
 import shutil
@@ -13,7 +12,7 @@ import tkinter as tk
 from tkinter import ttk
 import numpy as np
 
-GITHUB_RAW_URL = "https://raw.githubusercontent.com/mediate1082/Trickal-Revive-Skill-Guide-Beta-0.8/main/data/DB.csv"
+GITHUB_RAW_URL = "https://raw.githubusercontent.com/sthellnow/boldle/main/data/characters.json"
 
 
 def get_app_dir() -> str:
@@ -32,18 +31,31 @@ def get_resource_path(filename: str) -> str:
     return os.path.join(get_app_dir(), filename)
 
 
-LOCAL_DB_PATH = os.path.join(get_app_dir(), "boldle_db.csv")
+LOCAL_DB_PATH = os.path.join(get_app_dir(), "characters.json")
 
-COLUMN_MAP = {
-    "name": "이름",
+ATTR_COLS = ["종족", "성격", "역할", "공격 방식", "배치열"]
+
+# characters.json 의 attributes 키 -> 내부 컬럼명, 값 -> 한글 표기
+ATTR_KEY_MAP = {
+    "race": "종족",
     "personality": "성격",
     "role": "역할",
-    "atk_type": "공격 방식",
-    "line": "배치열",
+    "attackType": "공격 방식",
+    "position": "배치열",
 }
-FINAL_COLUMNS = ["이름", "종족", "성격", "역할", "공격 방식", "배치열"]
-ATTR_COLS = ["종족", "성격", "역할", "공격 방식", "배치열"]
-RACES = ["요정", "수인", "엘프", "정령", "유령", "용족", "마녀", "미스틱"]
+VALUE_LABELS = {
+    "race": {
+        "sprite": "요정", "werebeast": "수인", "elf": "엘프", "elemental": "정령",
+        "phantom": "유령", "dragon": "용족", "witch": "마녀", "mystic": "미스틱",
+    },
+    "personality": {
+        "composed": "냉정", "vivacious": "활발", "innocent": "순수",
+        "mad": "광기", "depressed": "우울", "resonance": "공명",
+    },
+    "role": {"dealer": "딜러", "supporter": "서포터", "tank": "탱커"},
+    "attackType": {"physical": "물리", "magic": "마법"},
+    "position": {"front": "전열", "middle": "중열", "back": "후열", "all": "전체열"},
+}
 COMMANDS = {"hint", "list", "reset", "mode", "exit", "quit", "win", "정답", "back", "취소"}
 
 # 다크 모드 컬러 팔레트
@@ -64,28 +76,28 @@ ACCENT_TEAL = "#94e2d5"
 def ensure_initial_db():
     """exe 첫 실행 시 내부에 동봉된 초기 DB를 실행 폴더로 복사합니다."""
     if not os.path.exists(LOCAL_DB_PATH) and getattr(sys, "frozen", False):
-        bundled_db = get_resource_path("boldle_db.csv")
+        bundled_db = get_resource_path("characters.json")
         if os.path.exists(bundled_db):
             shutil.copy2(bundled_db, LOCAL_DB_PATH)
 
 
-def read_csv_rows(path: str) -> list[dict]:
-    with open(path, "r", encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
+def parse_characters(raw_text: str) -> list[dict]:
+    """characters.json 텍스트를 검증하고 캐릭터 리스트로 반환합니다."""
+    data = json.loads(raw_text.lstrip("﻿"))
+    if not isinstance(data, list) or not data:
+        raise ValueError("characters.json 구조가 올바르지 않습니다.")
+    for ch in data:
+        if not ch.get("name") or any(k not in ch.get("attributes", {}) for k in ATTR_KEY_MAP):
+            raise ValueError(f"characters.json 스키마 변경 감지: {ch.get('id', ch)}")
+    return data
 
 
-def write_csv_rows(path: str, rows: list[dict]):
-    with open(path, "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=FINAL_COLUMNS, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def is_missing_race(val) -> bool:
-    if val is None:
-        return True
-    cleaned = str(val).strip()
-    return cleaned in ("", "NA", "nan", "None", "미입력")
+def character_to_row(ch: dict) -> dict:
+    row = {"이름": ch["name"].strip()}
+    for key, col in ATTR_KEY_MAP.items():
+        val = ch["attributes"][key]
+        row[col] = VALUE_LABELS[key].get(val, val)
+    return row
 
 
 def get_matching_names(query: str, sorted_names: list[str]) -> list[str]:
@@ -109,10 +121,8 @@ def get_matching_names(query: str, sorted_names: list[str]) -> list[str]:
 
 
 def load_data(path: str):
-    rows = read_csv_rows(path)
-    for r in rows:
-        if is_missing_race(r.get("종족")):
-            r["종족"] = "미입력"
+    with open(path, "r", encoding="utf-8-sig") as f:
+        rows = [character_to_row(ch) for ch in parse_characters(f.read())]
 
     names = [r["이름"] for r in rows]
     attrs = np.array([[r.get(col, "") for col in ATTR_COLS] for r in rows], dtype=object)
@@ -183,102 +193,6 @@ def parse_feedback(raw: str):
         if ch == "1":
             mask |= 1 << k
     return mask, cleaned
-
-
-class RaceInputDialog(tk.Toplevel):
-    """신규 사도 발견 시 종족을 클릭 또는 숫자키로 간편 입력받는 팝업 창"""
-
-    def __init__(self, parent, row: dict, step: int, total: int):
-        super().__init__(parent)
-        self.title("신규 사도 종족 등록")
-        self.configure(bg=BG_MAIN)
-        self.resizable(False, False)
-        self.result = ""
-
-        self.transient(parent)
-        self.grab_set()
-
-        frame = tk.Frame(self, bg=BG_MAIN, padx=22, pady=18)
-        frame.pack(fill="both", expand=True)
-
-        tk.Label(
-            frame,
-            text=f"🆕 신규 사도 발견 ({step} / {total})",
-            font=("Malgun Gothic", 11, "bold"),
-            bg=BG_MAIN,
-            fg=ACCENT_WARN,
-        ).pack(anchor="w")
-
-        info = f"{row['이름']}  ({row['성격']} / {row['역할']} / {row['공격 방식']} / {row['배치열']})"
-        tk.Label(
-            frame,
-            text=info,
-            font=("Malgun Gothic", 12, "bold"),
-            bg=BG_MAIN,
-            fg=FG_TEXT,
-            pady=8,
-        ).pack(anchor="w")
-
-        tk.Label(
-            frame,
-            text="종족 버튼을 클릭하거나 숫자키(1~8)를 누르세요 (건너뛰기: Enter)",
-            font=("Malgun Gothic", 9),
-            bg=BG_MAIN,
-            fg=FG_MUTED,
-        ).pack(anchor="w", pady=(0, 10))
-
-        btn_grid = tk.Frame(frame, bg=BG_MAIN)
-        btn_grid.pack(fill="x", pady=4)
-
-        for idx, race in enumerate(RACES):
-            r, c = divmod(idx, 4)
-            btn = tk.Button(
-                btn_grid,
-                text=f"{idx + 1}. {race}",
-                width=10,
-                font=("Malgun Gothic", 10, "bold"),
-                bg=BG_ELEVATED,
-                fg=FG_TEXT,
-                activebackground=ACCENT_BLUE,
-                activeforeground=BG_PANEL,
-                relief="flat",
-                cursor="hand2",
-                pady=6,
-                command=lambda val=race: self._select(val),
-            )
-            btn.grid(row=r, column=c, padx=4, pady=4)
-
-        tk.Button(
-            frame,
-            text="건너뛰기 (미입력 처리)",
-            font=("Malgun Gothic", 9),
-            bg=BG_PANEL,
-            fg=FG_MUTED,
-            activebackground=BG_HOVER,
-            activeforeground=FG_TEXT,
-            relief="flat",
-            cursor="hand2",
-            pady=5,
-            command=lambda: self._select(""),
-        ).pack(fill="x", pady=(10, 0))
-
-        self.bind("<Key>", self._on_key)
-        self.protocol("WM_DELETE_WINDOW", lambda: self._select(""))
-
-        self.update_idletasks()
-        px = parent.winfo_rootx() + (parent.winfo_width() - self.winfo_width()) // 2
-        py = parent.winfo_rooty() + (parent.winfo_height() - self.winfo_height()) // 2
-        self.geometry(f"+{max(0, px)}+{max(0, py)}")
-
-    def _select(self, race: str):
-        self.result = race
-        self.destroy()
-
-    def _on_key(self, event):
-        if event.char.isdigit() and 1 <= int(event.char) <= len(RACES):
-            self._select(RACES[int(event.char) - 1])
-        elif event.keysym in ("Return", "Escape"):
-            self._select("")
 
 
 class BoldleApp:
@@ -603,52 +517,23 @@ class BoldleApp:
         try:
             with urllib.request.urlopen(GITHUB_RAW_URL, timeout=5) as response:
                 raw_text = response.read().decode("utf-8-sig")
+            remote = parse_characters(raw_text)
 
-            remote_reader = csv.DictReader(io.StringIO(raw_text))
-            remote_fields = remote_reader.fieldnames or []
-            missing_cols = [c for c in COLUMN_MAP.keys() if c not in remote_fields]
-            if missing_cols:
-                raise ValueError(f"원격 CSV 컬럼 구조 변경 감지: {missing_cols}")
-
-            race_by_name = {}
+            local = None
             if has_local:
-                for r in read_csv_rows(LOCAL_DB_PATH):
-                    name = (r.get("이름") or "").strip()
-                    race = (r.get("종족") or "").strip()
-                    if name and not is_missing_race(race):
-                        race_by_name[name] = race
+                try:
+                    with open(LOCAL_DB_PATH, "r", encoding="utf-8-sig") as f:
+                        local = json.loads(f.read())
+                except Exception:
+                    local = None  # 손상된 로컬 파일은 최신본으로 덮어씀
 
-            merged_rows = []
-            for r in remote_reader:
-                mapped = {local_col: (r.get(remote_col) or "").strip() for remote_col, local_col in COLUMN_MAP.items()}
-                name = mapped["이름"]
-                if not name:
-                    continue
-                mapped["종족"] = race_by_name.get(name, "")
-                merged_rows.append(mapped)
-
-            missing_indices = [i for i, row in enumerate(merged_rows) if is_missing_race(row["종족"])]
-            total_missing = len(missing_indices)
-
-            if total_missing > 0:
-                self.root.after(0, lambda: self.log(f"🆕 신규 사도 {total_missing}명의 종족 등록이 필요합니다.", "warn"))
-                for step, idx in enumerate(missing_indices, start=1):
-                    row = merged_rows[idx]
-                    done_event = threading.Event()
-                    holder = {"race": ""}
-
-                    def ask_race(r=row, s=step, t=total_missing, ev=done_event, h=holder):
-                        dlg = RaceInputDialog(self.root, r, s, t)
-                        self.root.wait_window(dlg)
-                        h["race"] = dlg.result
-                        ev.set()
-
-                    self.root.after(0, ask_race)
-                    done_event.wait()
-                    merged_rows[idx]["종족"] = holder["race"]
-
-            write_csv_rows(LOCAL_DB_PATH, merged_rows)
-            self.root.after(0, lambda cnt=len(merged_rows): self._on_db_ready(f"✅ DB 최신 상태 확인 완료 (총 {cnt}명)"))
+            if local == remote:
+                msg = f"✅ DB 최신 상태입니다 (총 {len(remote)}명)"
+            else:
+                with open(LOCAL_DB_PATH, "w", encoding="utf-8") as f:
+                    json.dump(remote, f, ensure_ascii=False, indent=2)
+                msg = f"✅ DB를 최신으로 업데이트했습니다 (총 {len(remote)}명)"
+            self.root.after(0, lambda m=msg: self._on_db_ready(m))
 
         except Exception as e:
             if has_local:
@@ -703,7 +588,7 @@ class BoldleApp:
 
     def _begin_turn(self):
         if not self.candidates:
-            self.log("⚠️ 조건과 일치하는 후보가 0명입니다. 이전 턴 결과(0/1) 입력 실수나 DB 종족값을 확인해 주세요.", "error")
+            self.log("⚠️ 조건과 일치하는 후보가 0명입니다. 이전 턴 결과(0/1) 입력 실수를 확인해 주세요.", "error")
             if self.turn_history:
                 self._print_practice_summary()
             self.state = "GAME_OVER"
