@@ -1,6 +1,5 @@
 import ctypes
 import json
-import math
 import os
 import shutil
 import sys
@@ -135,50 +134,116 @@ def load_data(path: str):
     return rows, names, fb_matrix
 
 
-def make_score_key(ent: float, is_cand: bool, wc: int):
-    return (round(ent, 9), is_cand, -wc)
+def make_score_key(exp: float, is_cand: bool, wc: int):
+    """값이 클수록 좋은 수: 예상 추측 횟수가 적을수록, 같다면 후보일수록, 최악 잔여가 적을수록."""
+    return (-round(exp, 9), is_cand, -wc)
+
+
+class GuessEvaluator:
+    """남은 후보 집합에 대해 '정답까지 예상 추측 횟수'를 두 수 이상 앞서 계산합니다.
+
+    f(S) = min_g E(g, S),  E(g, S) = 1 + sum_o |S_o| / |S| * f(S_o)
+    (S_o: g 이후 같은 피드백 o 를 받는 남은 후보들, g 자신은 제외)
+    깊이가 0이 되는 지점은 휴리스틱 h(n)으로 근사합니다.
+    """
+
+    BEAM = 10
+
+    def __init__(self, fb_matrix: np.ndarray):
+        self.fb = fb_matrix
+        self.total_n = fb_matrix.shape[0]
+        self.row_base = (np.arange(self.total_n, dtype=np.int64) * 32)[:, None]
+        self.memo = {}
+
+    @staticmethod
+    def leaf(n: np.ndarray):
+        """n명이 남았을 때 예상 추측 횟수 근사 (n=0 -> 0, n=1 -> 1)."""
+        n = np.asarray(n, dtype=np.float64)
+        safe = np.maximum(n, 1.0)
+        val = 1.0 + (safe - 1.0) / safe * (1.0 + np.log2(safe) / np.log2(8.0))
+        return np.where(n <= 0, 0.0, val)
+
+    def _counts(self, S: np.ndarray):
+        sub = self.fb[:, S]
+        idx = (self.row_base + sub).ravel()
+        counts = np.bincount(idx, minlength=self.total_n * 32).reshape(self.total_n, 32)
+        in_s = np.zeros(self.total_n, dtype=bool)
+        in_s[S] = True
+        rem = counts.copy()
+        rem[in_s, 31] -= 1
+        return rem, in_s
+
+    def one_ply(self, S: np.ndarray):
+        """모든 추측 g 에 대해 깊이 1 예상 횟수(남은 후보는 휴리스틱)를 벡터 계산합니다."""
+        n = len(S)
+        rem, in_s = self._counts(S)
+        e1 = 1.0 + (rem * self.leaf(rem)).sum(axis=1) / n
+        stuck = (~in_s) & (rem.max(axis=1) == n)  # 후보를 전혀 못 쪼개는 정보용 사도
+        e1 = np.where(stuck, 1.0 + self.leaf(n), e1)
+        return e1, rem, in_s
+
+    def value_of_guess(self, g: int, S: np.ndarray, depth: int, in_s_g: bool):
+        """추측 g 를 한 뒤 depth-1 수 앞까지 최선으로 진행했을 때의 예상 횟수."""
+        n = len(S)
+        fbs = self.fb[g, S]
+        total = 1.0
+        for o in np.unique(fbs):
+            members = S[fbs == o]
+            if o == 31 and in_s_g:
+                members = members[members != g]
+            k = len(members)
+            if k == 0:
+                continue
+            if k == n:  # 진전 없는 수
+                total += self.leaf(n)
+                continue
+            total += k / n * self.f(members, depth - 1)
+        return float(total)
+
+    def f(self, S: np.ndarray, depth: int) -> float:
+        n = len(S)
+        if n == 1:
+            return 1.0
+        if np.all(self.fb[S[0], S] == 31):  # 속성이 전부 같은 사도들: 하나씩 찍는 수밖에 없음
+            return (n + 1) / 2.0
+        if depth <= 0:
+            return float(self.leaf(n))
+        key = (S.tobytes(), depth)
+        hit = self.memo.get(key)
+        if hit is not None:
+            return hit
+        e1, _, in_s = self.one_ply(S)
+        if depth == 1:
+            val = float(e1.min())
+        else:
+            order = np.argsort(e1, kind="stable")[: self.BEAM]
+            val = min(self.value_of_guess(int(g), S, depth, bool(in_s[g])) for g in order)
+            val = min(val, float(e1.min()))
+        self.memo[key] = val
+        return val
+
+
+def pick_depth(m: int) -> int:
+    """후보 수에 따라 몇 수 앞까지 볼지 결정합니다 (후보가 적을수록 깊게)."""
+    if m <= 12:
+        return 5
+    if m <= 40:
+        return 3
+    return 2
 
 
 def rank_guesses(candidates: list[int], fb_matrix: np.ndarray, total_n: int):
-    m = len(candidates)
-    cand_set = set(candidates)
-
-    if m == 1:
-        only_idx = candidates[0]
-        scored = []
-        for g in range(total_n):
-            if g == only_idx:
-                scored.append((g, 0.0, 0, True))
-            else:
-                scored.append((g, 0.0, 1, False))
-        scored.sort(key=lambda x: make_score_key(x[1], x[3], x[2]), reverse=True)
-        return scored
+    ev = GuessEvaluator(fb_matrix)
+    S = np.array(sorted(candidates), dtype=np.int64)
+    depth = pick_depth(len(S))
+    e1, rem, in_s = ev.one_ply(S)
+    worst = rem.max(axis=1)
 
     scored = []
     for g in range(total_n):
-        fbs = fb_matrix[g, candidates]
-        counts = Counter(fbs)
-
-        entropy = 0.0
-        worst_case = 0
-
-        for fb, cnt in counts.items():
-            if fb == 31 and g in cand_set:
-                p_hit = 1.0 / m
-                entropy -= p_hit * math.log2(p_hit)
-                rem = cnt - 1
-                if rem > 0:
-                    p_rem = rem / m
-                    entropy -= p_rem * math.log2(p_rem)
-                    worst_case = max(worst_case, rem)
-            else:
-                p = cnt / m
-                entropy -= p * math.log2(p)
-                worst_case = max(worst_case, cnt)
-
-        is_cand = g in cand_set
-        scored.append((g, entropy, worst_case, is_cand))
-
+        is_cand = bool(in_s[g])
+        exp = float(e1[g]) if depth <= 1 else ev.value_of_guess(g, S, depth, is_cand)
+        scored.append((g, exp, int(worst[g]), is_cand))
     scored.sort(key=lambda x: make_score_key(x[1], x[3], x[2]), reverse=True)
     return scored
 
@@ -616,7 +681,7 @@ class BoldleApp:
                 row = self.rows[idx]
                 tag = "후보" if is_cand else "정보용"
                 attrs = f"{row['종족']}/{row['성격']}/{row['역할']}/{row['공격 방식']}/{row['배치열']}"
-                self.log(f"  {rank}. {self.names[idx]} [{tag}] ({attrs}) -> 엔트로피: {ent:.3f} bit | 최악 잔여: {wc}명")
+                self.log(f"  {rank}. {self.names[idx]} [{tag}] ({attrs}) -> 예상 {ent:.2f}회 | 최악 잔여: {wc}명")
             self.log("")
             self.prompt_label.configure(text="▶ 게임에 입력한 사도:", fg=ACCENT_BLUE)
 
@@ -790,7 +855,7 @@ class BoldleApp:
             if self.ranked:
                 best_idx, best_ent, _, is_cand = self.ranked[0]
                 tag = "후보" if is_cand else "정보용"
-                self.log(f"   💡 힌트 1순위: {self.names[best_idx]} [{tag}] (엔트로피: {best_ent:.3f} bit)\n", "warn")
+                self.log(f"   💡 힌트 1순위: {self.names[best_idx]} [{tag}] (예상 {best_ent:.2f}회)\n", "warn")
             return True
         return False
 
@@ -947,7 +1012,7 @@ class BoldleApp:
             else:
                 cand_rank = None
 
-            ent_diff = best_ent - user_ent
+            ent_diff = user_ent - best_ent
             ent_losses.append(ent_diff)
             if user_key == best_key:
                 optimal_hits += 1
@@ -957,7 +1022,7 @@ class BoldleApp:
             u_tag = "유효 후보" if user_is_cand else "정보용"
             u_attrs = f"{u_row['종족']}/{u_row['성격']}/{u_row['역할']}/{u_row['공격 방식']}/{u_row['배치열']}"
             self.log(f"  • 내 선택      : {self.names[user_idx]} [{u_tag}] ({u_attrs})")
-            self.log(f"  • 전체 순위    : {all_rank}위 / {self.total_n}명 (엔트로피: {user_ent:.3f} bit)")
+            self.log(f"  • 전체 순위    : {all_rank}위 / {self.total_n}명 (예상 {user_ent:.2f}회)")
             if cand_rank is not None:
                 self.log(f"  • 유효 후보 내 : {cand_rank}위 / {cand_count}명")
             else:
@@ -971,13 +1036,13 @@ class BoldleApp:
             elif user_key == best_key:
                 self.log("  • 코멘트       : 🌟 완벽한 선택! 수학적으로 가장 이상적인 최적의 수였습니다.", "success")
             elif ent_diff < 1e-9 and not user_is_cand and best_is_cand:
-                self.log(f"  • 코멘트       : 💡 정보량이 같다면 후보가 최적입니다 (최적: {self.names[best_idx]}).", "warn")
-            elif ent_diff <= 0.10:
-                self.log(f"  • 코멘트       : 👍 훌륭한 선택! 최적의 수와 정보량 차이가 거의 없습니다 (-{ent_diff:.3f} bit).", "teal")
+                self.log(f"  • 코멘트       : 💡 예상 횟수가 같다면 후보가 최적입니다 (최적: {self.names[best_idx]}).", "warn")
+            elif ent_diff <= 0.05:
+                self.log(f"  • 코멘트       : 👍 훌륭한 선택! 최적의 수와 차이가 거의 없습니다 (+{ent_diff:.2f}회).", "teal")
             elif not user_is_cand and best_is_cand:
-                self.log(f"  • 코멘트       : 💡 정보를 쪼개기보다 실제 정답 후보를 찔러볼 타이밍이었습니다 (-{ent_diff:.3f} bit).", "warn")
+                self.log(f"  • 코멘트       : 💡 정보를 쪼개기보다 실제 정답 후보를 찔러볼 타이밍이었습니다 (+{ent_diff:.2f}회).", "warn")
             else:
-                self.log(f"  • 코멘트       : 🤔 최적의 수보다 평균 {ent_diff:.3f} bit만큼 정보를 덜 얻었습니다.", "muted")
+                self.log(f"  • 코멘트       : 🤔 최적의 수보다 예상 {ent_diff:.2f}회 더 걸립니다.", "muted")
 
             self.log("  • 당시 최적 TOP 3:", "bold")
             for i, (idx, ent, _, is_cand) in enumerate(ranked[:3], start=1):
@@ -985,12 +1050,12 @@ class BoldleApp:
                 tag = "후보" if is_cand else "정보용"
                 attrs = f"{row['종족']}/{row['성격']}/{row['역할']}/{row['공격 방식']}/{row['배치열']}"
                 mark = " ◀ 내 선택" if idx == user_idx else ""
-                self.log(f"      {i}. {self.names[idx]} [{tag}] ({attrs}) -> {ent:.3f} bit{mark}", "success" if mark else None)
+                self.log(f"      {i}. {self.names[idx]} [{tag}] ({attrs}) -> 예상 {ent:.2f}회{mark}", "success" if mark else None)
 
         avg_loss = sum(ent_losses) / len(ent_losses)
         self.log("\n" + "-" * 62, "muted")
         self.log(
-            f"📈 [종합 성적] 총 {len(self.turn_history)}턴 | 최적 수 적중: {optimal_hits}/{len(self.turn_history)}회 | 평균 엔트로피 손실: {avg_loss:.3f} bit/턴",
+            f"📈 [종합 성적] 총 {len(self.turn_history)}턴 | 최적 수 적중: {optimal_hits}/{len(self.turn_history)}회 | 평균 예상 손실: {avg_loss:.2f}회/턴",
             "warn",
         )
         self.log("=" * 62 + "\n", "header")
