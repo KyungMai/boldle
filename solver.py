@@ -90,6 +90,31 @@ def parse_characters(raw_text: str) -> list[dict]:
     return data
 
 
+def merge_local_aliases(remote: list[dict], local) -> list[dict]:
+    """원격 데이터를 기준으로 하되, 로컬 characters.json 에 직접 추가한 별칭(aliases)은 유지합니다.
+
+    원격 별칭 + 로컬에만 있는 별칭의 합집합을 사용하며, 사도 매칭은 id(없으면 이름)로 합니다.
+    """
+    local_aliases: dict[str, list] = {}
+    if isinstance(local, list):
+        for ch in local:
+            if isinstance(ch, dict):
+                key = ch.get("id") or ch.get("name")
+                if key and isinstance(ch.get("aliases"), list):
+                    local_aliases[key] = ch["aliases"]
+
+    merged = []
+    for ch in remote:
+        new = dict(ch)
+        aliases = list(ch.get("aliases", []))
+        for al in local_aliases.get(ch.get("id") or ch.get("name"), []):
+            if isinstance(al, str) and al.strip() and al not in aliases:
+                aliases.append(al)
+        new["aliases"] = aliases
+        merged.append(new)
+    return merged
+
+
 def character_to_row(ch: dict) -> dict:
     row = {"이름": ch["name"].strip()}
     for key, col in ATTR_KEY_MAP.items():
@@ -98,29 +123,71 @@ def character_to_row(ch: dict) -> dict:
     return row
 
 
-def get_matching_names(query: str, sorted_names: list[str]) -> list[str]:
-    """입력 문자열과 일치하는 사도 목록을 반환합니다 (앞글자 일치 우선 -> 부분 일치 순)."""
+def get_matching_names(query: str, sorted_names: list[str], aliases: dict[str, list[str]] | None = None) -> list[str]:
+    """입력 문자열과 일치하는 사도 목록을 반환합니다.
+
+    우선순위: 이름 앞글자 일치 -> 별칭 앞글자 일치 -> 이름 부분 일치 -> 별칭 부분 일치.
+    별칭으로 찾은 경우에도 항상 사도의 원래 이름을 반환합니다.
+    """
     q = query.strip()
     if not q:
         return []
     q_no_space = q.replace(" ", "")
+    aliases = aliases or {}
 
-    starts_with = []
-    contains = []
+    def starts(text: str) -> bool:
+        return text.startswith(q) or text.replace(" ", "").startswith(q_no_space)
 
+    def contains(text: str) -> bool:
+        return q in text or q_no_space in text.replace(" ", "")
+
+    tiers = ([], [], [], [])
     for name in sorted_names:
-        name_no_space = name.replace(" ", "")
-        if name.startswith(q) or name_no_space.startswith(q_no_space):
-            starts_with.append(name)
-        elif q in name or q_no_space in name_no_space:
-            contains.append(name)
+        alias_list = aliases.get(name, [])
+        if starts(name):
+            tiers[0].append(name)
+        elif any(starts(al) for al in alias_list):
+            tiers[1].append(name)
+        elif contains(name):
+            tiers[2].append(name)
+        elif any(contains(al) for al in alias_list):
+            tiers[3].append(name)
 
-    return starts_with + contains
+    return [n for tier in tiers for n in tier]
+
+
+def load_aliases(characters: list[dict]) -> dict[str, list[str]]:
+    """characters.json 의 aliases 와 사용자 별칭 파일(my_aliases.json)을 합쳐 {이름: [별칭...]} 으로 만듭니다.
+
+    my_aliases.json 은 원격 업데이트로 덮어써지지 않으며 형식은 {"사도 이름": ["별칭1", "별칭2"]} 입니다.
+    """
+    result: dict[str, list[str]] = {}
+    for ch in characters:
+        als = [a.strip() for a in ch.get("aliases", []) if isinstance(a, str) and a.strip()]
+        result[ch["name"].strip()] = als
+
+    user_path = os.path.join(get_app_dir(), "my_aliases.json")
+    if os.path.exists(user_path):
+        try:
+            with open(user_path, "r", encoding="utf-8-sig") as f:
+                user = json.load(f)
+            for name, als in user.items():
+                if name in result and isinstance(als, list):
+                    for a in als:
+                        if isinstance(a, str) and a.strip() and a.strip() not in result[name]:
+                            result[name].append(a.strip())
+        except Exception:
+            pass  # 잘못된 별칭 파일은 무시하고 기본 검색만 사용
+    return result
 
 
 def load_data(path: str):
     with open(path, "r", encoding="utf-8-sig") as f:
-        rows = [character_to_row(ch) for ch in parse_characters(f.read())]
+        characters = parse_characters(f.read())
+    rows = [character_to_row(ch) for ch in characters]
+    alias_map = load_aliases(characters)
+    for r in rows:
+        r["별칭"] = alias_map.get(r["이름"], [])
 
     names = [r["이름"] for r in rows]
     attrs = np.array([[r.get(col, "") for col in ATTR_COLS] for r in rows], dtype=object)
@@ -285,6 +352,8 @@ class BoldleApp:
         self.names = []
         self.sorted_names = []
         self.exact_name_set = set()
+        self.alias_map = {}  # 사도 이름 -> 별칭 목록
+        self.alias_to_name = {}  # 별칭 -> 사도 이름
         self.fb_matrix = None
         self.total_n = 0
 
@@ -591,11 +660,13 @@ class BoldleApp:
                 except Exception:
                     local = None  # 손상된 로컬 파일은 최신본으로 덮어씀
 
-            if local == remote:
+            # 로컬에 직접 추가한 별칭은 유지하고, 그 외 내용만 원격 기준으로 맞춘다.
+            merged = merge_local_aliases(remote, local)
+            if local == merged:
                 msg = f"✅ DB 최신 상태입니다 (총 {len(remote)}명)"
             else:
                 with open(LOCAL_DB_PATH, "w", encoding="utf-8") as f:
-                    json.dump(remote, f, ensure_ascii=False, indent=2)
+                    json.dump(merged, f, ensure_ascii=False, indent=2)
                 msg = f"✅ DB를 최신으로 업데이트했습니다 (총 {len(remote)}명)"
             self.root.after(0, lambda m=msg: self._on_db_ready(m))
 
@@ -616,7 +687,14 @@ class BoldleApp:
         self.rows, self.names, self.fb_matrix = load_data(LOCAL_DB_PATH)
         self.total_n = len(self.names)
         self.sorted_names = sorted(self.names)
-        self.exact_name_set = set(self.names)
+        self.alias_map = {r["이름"]: r.get("별칭", []) for r in self.rows}
+        name_set = set(self.names)
+        self.alias_to_name = {}
+        for name, als in self.alias_map.items():
+            for al in als:
+                if al not in name_set:
+                    self.alias_to_name.setdefault(al, name)
+        self.exact_name_set = name_set | set(self.alias_to_name)
 
         self.status_badge.configure(text=f"사도 DB: {self.total_n}명", fg=ACCENT_GREEN)
         self.log(status_msg, "success" if status_msg.startswith("✅") else "warn")
@@ -774,7 +852,7 @@ class BoldleApp:
             self._hide_popup()
             return
 
-        matches = get_matching_names(raw, self.sorted_names)
+        matches = get_matching_names(raw, self.sorted_names, self.alias_map)
         self._show_popup(matches)
 
     def _on_up_key(self, _event):
@@ -803,7 +881,7 @@ class BoldleApp:
         if self.state == "SELECT_APOSTLE":
             chosen = self._get_selected_popup_name()
             if not chosen:
-                matches = get_matching_names(self.entry_var.get(), self.sorted_names)
+                matches = get_matching_names(self.entry_var.get(), self.sorted_names, self.alias_map)
                 if matches:
                     chosen = matches[0]
             if chosen:
@@ -823,7 +901,7 @@ class BoldleApp:
 
             raw = self.entry_var.get().strip()
             if raw and raw not in self.exact_name_set and raw.lower() not in COMMANDS:
-                matches = get_matching_names(raw, self.sorted_names)
+                matches = get_matching_names(raw, self.sorted_names, self.alias_map)
                 if matches:
                     self.entry_var.set(matches[0])
                     self.entry.icursor("end")
@@ -902,10 +980,11 @@ class BoldleApp:
             if not raw:
                 return
 
+            raw = self.alias_to_name.get(raw, raw)
             if raw in self.names:
                 g_idx = self.names.index(raw)
             else:
-                matches = [n for n in self.names if raw in n]
+                matches = get_matching_names(raw, self.sorted_names, self.alias_map)
                 if len(matches) == 1:
                     g_idx = self.names.index(matches[0])
                 elif len(matches) > 1:
