@@ -54,7 +54,7 @@
   {
     "id": "apostle_005",
     "name": "네르(빡침)",
-    "aliases": [],
+    "aliases": ["빡네르"],
     "image": "/assets/characters/005.webp",
     "attributes": {
       "personality": "vivacious",
@@ -106,7 +106,7 @@
   {
     "id": "apostle_009",
     "name": "다야(퓨어샤인)",
-    "aliases": [],
+    "aliases": ["퓨다야"],
     "image": "/assets/characters/009.webp",
     "attributes": {
       "personality": "mad",
@@ -146,7 +146,7 @@
   {
     "id": "apostle_012",
     "name": "디아나(왕년)",
-    "aliases": [],
+    "aliases": ["왕디"],
     "image": "/assets/characters/012.webp",
     "attributes": {
       "personality": "composed",
@@ -198,7 +198,7 @@
   {
     "id": "apostle_016",
     "name": "레비(졸업)",
-    "aliases": [],
+    "aliases": ["레졸"],
     "image": "/assets/characters/016.webp",
     "attributes": {
       "personality": "vivacious",
@@ -224,7 +224,7 @@
   {
     "id": "apostle_018",
     "name": "로네(시장)",
-    "aliases": [],
+    "aliases": ["로장"],
     "image": "/assets/characters/018.webp",
     "attributes": {
       "personality": "depressed",
@@ -289,7 +289,7 @@
   {
     "id": "apostle_023",
     "name": "리뉴아",
-    "aliases": [],
+    "aliases": ["리슝좍"],
     "image": "/assets/characters/023.webp",
     "attributes": {
       "personality": "mad",
@@ -367,7 +367,7 @@
   {
     "id": "apostle_029",
     "name": "림(혼돈)",
-    "aliases": [],
+    "aliases": ["광림"],
     "image": "/assets/characters/029.webp",
     "attributes": {
       "personality": "mad",
@@ -406,7 +406,7 @@
   {
     "id": "apostle_032",
     "name": "마요(멋짐)",
-    "aliases": [],
+    "aliases": ["마멋"],
     "image": "/assets/characters/032.webp",
     "attributes": {
       "personality": "innocent",
@@ -523,7 +523,7 @@
   {
     "id": "apostle_041",
     "name": "베니(베니)",
-    "aliases": [],
+    "aliases": ["베베니"],
     "image": "/assets/characters/041.webp",
     "attributes": {
       "personality": "composed",
@@ -601,7 +601,7 @@
   {
     "id": "apostle_047",
     "name": "비비(신성)",
-    "aliases": [],
+    "aliases": ["신비"],
     "image": "/assets/characters/047.webp",
     "attributes": {
       "personality": "resonance",
@@ -666,7 +666,7 @@
   {
     "id": "apostle_052",
     "name": "셰이디(역전)",
-    "aliases": [],
+    "aliases": ["활이디"],
     "image": "/assets/characters/052.webp",
     "attributes": {
       "personality": "vivacious",
@@ -757,7 +757,7 @@
   {
     "id": "apostle_059",
     "name": "스피키(메이드)",
-    "aliases": [],
+    "aliases": ["메피키"],
     "image": "/assets/characters/059.webp",
     "attributes": {
       "personality": "vivacious",
@@ -783,7 +783,7 @@
   {
     "id": "apostle_061",
     "name": "시온 더 다크불릿",
-    "aliases": [],
+    "aliases": ["시온"],
     "image": "/assets/characters/061.webp",
     "attributes": {
       "personality": "depressed",
@@ -900,7 +900,7 @@
   {
     "id": "apostle_070",
     "name": "아멜리아(R41)",
-    "aliases": [],
+    "aliases": ["사멜리아"],
     "image": "/assets/characters/070.webp",
     "attributes": {
       "personality": "depressed",
@@ -991,7 +991,7 @@
   {
     "id": "apostle_077",
     "name": "에르핀(왕도)",
-    "aliases": [],
+    "aliases": ["왕르핀"],
     "image": "/assets/characters/077.webp",
     "attributes": {
       "personality": "innocent",
@@ -1017,7 +1017,7 @@
   {
     "id": "apostle_079",
     "name": "에슈르(마도)",
-    "aliases": [],
+    "aliases": ["마슈르"],
     "image": "/assets/characters/079.webp",
     "attributes": {
       "personality": "vivacious",
@@ -1134,7 +1134,7 @@
   {
     "id": "apostle_088",
     "name": "우이(기억)",
-    "aliases": [],
+    "aliases": ["우억", "냉이"],
     "image": "/assets/characters/088.webp",
     "attributes": {
       "personality": "composed",
@@ -1160,7 +1160,7 @@
   {
     "id": "apostle_090",
     "name": "이드(재활)",
-    "aliases": [],
+    "aliases": ["재이드"],
     "image": "/assets/characters/090.webp",
     "attributes": {
       "personality": "innocent",
@@ -1355,7 +1355,7 @@
   {
     "id": "apostle_105",
     "name": "티그(영웅)",
-    "aliases": [],
+    "aliases": ["영티"],
     "image": "/assets/characters/105.webp",
     "attributes": {
       "personality": "mad",
@@ -1459,7 +1459,7 @@
   {
     "id": "apostle_113",
     "name": "헤일리(멀쩡)",
-    "aliases": [],
+    "aliases": ["헤정"],
     "image": "/assets/characters/113.webp",
     "attributes": {
       "personality": "mad",
@@ -1524,7 +1524,7 @@
   {
     "id": "apostle_118",
     "name": "마에스트로 2호",
-    "aliases": [],
+    "aliases": ["마2호"],
     "image": "/assets/characters/118.webp",
     "attributes": {
       "personality": "mad",
